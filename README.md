@@ -55,16 +55,16 @@ Room creation and players joining use HTTP, because sockets need a valid auth to
 
 ### Socket events
 
-| Event          | Payload               | Direction        | Notes                                            |
-| -------------- | --------------------- | ---------------- | ------------------------------------------------ |
-| `game:start`   |                       | Client to server | Host only                                        |
-| `turn:roll`    | `{ held: boolean[] }` | Client to server | Rolls the dice that aren't held                  |
-| `turn:end`     | `{ category }`        | Client to server | Select score category and end turn               |
-| `chat:send`    | `{ text }`            | Client to server | Character limit: 200                             |
-| `room:leave`   |                       | Client to server | Removes player and deletes token                 |
-| `chat:history` |          | Client to server | Get chat history of room |
-| `room:state`   | `PublicRoomState`     | Server to client | Sent to the whole room after every change        |
-| `chat:message` | `ChatMessage`         | Server to client | Validate, store, and emit to room |
+| Event          | Payload               | Direction        | Notes                                     |
+| -------------- | --------------------- | ---------------- | ----------------------------------------- |
+| `game:start`   |                       | Client to server | Host only                                 |
+| `turn:roll`    | `{ held: boolean[] }` | Client to server | Rolls the dice that aren't held           |
+| `turn:end`     | `{ category }`        | Client to server | Select score category and end turn        |
+| `chat:send`    | `{ text }`            | Client to server | Character limit: 200                      |
+| `room:leave`   |                       | Client to server | Removes player and deletes token          |
+| `chat:history` |                       | Client to server | Get chat history of room                  |
+| `room:state`   | `PublicRoomState`     | Server to client | Sent to the whole room after every change |
+| `chat:message` | `ChatMessage`         | Server to client | Validate, store, and emit to room         |
 
 ## Screenshots
 
