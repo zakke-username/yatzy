@@ -33,6 +33,9 @@ export function registerSocketHandlers(io: GameServer) {
   });
 
   io.on("connection", async (socket) => {
+    // Fake lag for testing
+    // socket.use((_packet, next) => setTimeout(next, 2000));
+
     // Socket rate limiting
     let windowStart = Date.now();
     let events = 0;

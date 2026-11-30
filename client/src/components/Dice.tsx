@@ -6,6 +6,7 @@ import three from "../assets/dice/3.svg";
 import four from "../assets/dice/4.svg";
 import five from "../assets/dice/5.svg";
 import six from "../assets/dice/6.svg";
+import { loadSound } from "../lib/sound.ts";
 import {
   DICE_COUNT,
   ROLLS_PER_TURN,
@@ -14,8 +15,7 @@ import {
 
 const FACES = [one, two, three, four, five, six];
 const NONE_HELD = Array<boolean>(DICE_COUNT).fill(false);
-const ROLL_SOUND = new Audio(rollSoundUrl);
-ROLL_SOUND.volume = 0.5;
+const ROLL_SOUND = loadSound(rollSoundUrl, 0.5);
 
 type Props = {
   room: PublicRoomState;
@@ -33,10 +33,7 @@ function Dice({ room, isMyTurn, busy, onRoll }: Props) {
 
   // Roll sound for other players (the roller's plays on click)
   useEffect(() => {
-    if (!isMyTurn && room.rollsLeft < ROLLS_PER_TURN) {
-      ROLL_SOUND.currentTime = 0;
-      ROLL_SOUND.play().catch(() => {});
-    }
+    if (!isMyTurn && room.rollsLeft < ROLLS_PER_TURN) ROLL_SOUND.play();
   }, [room.rollsLeft, isMyTurn]);
 
   function toggleHeld(index: number) {
@@ -44,8 +41,7 @@ function Dice({ room, isMyTurn, busy, onRoll }: Props) {
   }
 
   async function roll() {
-    ROLL_SOUND.currentTime = 0;
-    ROLL_SOUND.play().catch(() => {});
+    ROLL_SOUND.play();
     setRolling(true);
     await onRoll(held);
     setRolling(false);

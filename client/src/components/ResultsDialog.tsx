@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
 import fanfareSoundUrl from "../assets/fanfare.mp3";
+import { loadSound } from "../lib/sound.ts";
 import type { PublicPlayer } from "../../../shared/types.ts";
 
-const FANFARE_SOUND = new Audio(fanfareSoundUrl);
-FANFARE_SOUND.volume = 0.6;
+const FANFARE_SOUND = loadSound(fanfareSoundUrl, 0.6);
 
 type Props = {
   players: PublicPlayer[];
@@ -18,7 +18,7 @@ function ResultsDialog({ players, playerId, onPlayAgain, onReturn }: Props) {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) dialog.showModal();
-    FANFARE_SOUND.play().catch(() => {});
+    FANFARE_SOUND.play();
   }, []);
 
   const ranked = players.toSorted((a, b) => b.total - a.total);

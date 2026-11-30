@@ -122,7 +122,9 @@ function Scoreboard({
                             disabled={disabled}
                             onClick={() => onScore(row)}
                           >
-                            {zeroToDash(potentialScores[row])}
+                            {potentialScores[row] && potentialScores[row] > 0
+                              ? "+" + potentialScores[row]
+                              : "-"}
                           </button>
                         ) : (
                           zeroToDash(score)

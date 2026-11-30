@@ -7,14 +7,15 @@ import Scoreboard from "../components/Scoreboard.tsx";
 import TurnTimer from "../components/TurnTimer.tsx";
 import { ERROR_MESSAGES } from "../lib/api.ts";
 import { socket } from "../lib/socket.ts";
+import { loadSound } from "../lib/sound.ts";
 import {
   ROLLS_PER_TURN,
   type AckResponse,
+  type Category,
   type PublicRoomState,
 } from "../../../shared/types.ts";
 
-const NOTIFICATION_SOUND = new Audio(notificationSoundUrl);
-NOTIFICATION_SOUND.volume = 0.4;
+const NOTIFICATION_SOUND = loadSound(notificationSoundUrl, 0.4);
 
 type Props = {
   room: PublicRoomState;
@@ -26,6 +27,7 @@ type Props = {
 function Game({ room, playerId, onLeave, onPlayAgain }: Props) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [scoring, setScoring] = useState<Category | null>(null); // until the server answers
   const [chatOpen, setChatOpen] = useState(false);
   const [unreadMessages, setUnreadMessages] = useState(false);
 
@@ -39,6 +41,21 @@ function Game({ room, playerId, onLeave, onPlayAgain }: Props) {
       ? `${currentPlayer?.name} has disconnected: kicking in 30 seconds...`
       : "");
 
+  // The category you're scoring shows as scored right away, rather than once the server answers
+  const players = scoring
+    ? room.players.map((player) =>
+        player.id === playerId
+          ? {
+              ...player,
+              scores: {
+                ...player.scores,
+                [scoring]: room.potentialScores[scoring],
+              },
+            }
+          : player,
+      )
+    : room.players;
+
   // Warn before closing
   useEffect(() => {
     if (!playing) return;
@@ -51,7 +68,7 @@ function Game({ room, playerId, onLeave, onPlayAgain }: Props) {
 
   // Turn notification sound
   useEffect(() => {
-    if (isMyTurn) NOTIFICATION_SOUND.play().catch(() => {});
+    if (isMyTurn) NOTIFICATION_SOUND.play();
   }, [isMyTurn]);
 
   // Disables buttons until the server answers or the connection drops,
@@ -133,14 +150,17 @@ function Game({ room, playerId, onLeave, onPlayAgain }: Props) {
 
       <div className="flex flex-1 flex-col items-center justify-center gap-8 py-4">
         <Scoreboard
-          players={room.players}
+          players={players}
           currentPlayerId={room.currentPlayerId}
-          potentialScores={isMyTurn && hasRolled ? room.potentialScores : null}
-          disabled={busy}
-          // Scoring a category ends the turn
-          onScore={(category) =>
-            send(socket.emitWithAck("turn:end", { category }))
+          potentialScores={
+            isMyTurn && hasRolled && !scoring ? room.potentialScores : null
           }
+          disabled={busy}
+          onScore={async (category) => {
+            setScoring(category);
+            await send(socket.emitWithAck("turn:end", { category }));
+            setScoring(null);
+          }}
         />
 
         <Dice
