@@ -83,11 +83,11 @@ function Game({ room, playerId, onLeave, onPlayAgain }: Props) {
 
   return (
     <main className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-10 flex h-12 items-center justify-between gap-4 border-b-2 border-black bg-white pl-5 pr-4 shadow-bar">
+      <header className="sticky top-0 z-10 flex h-12 items-center justify-between gap-4 border-b-2 border-black bg-white pl-4 pr-3 shadow-bar">
         {/* Turn info */}
-        <div className="flex min-w-0 items-center gap-4">
+        <div className="flex min-w-0 items-center gap-2">
           <h2
-            className={`truncate font-bold md:text-xl ${isMyTurn ? "animate-pulse-text text-primary" : ""}`}
+            className={`truncate font-semibold md:text-xl ${isMyTurn ? "animate-pulse-text text-primary" : ""}`}
           >
             {isMyTurn ? "Your turn!" : `${currentPlayer?.name}'s turn`}
           </h2>
@@ -95,7 +95,7 @@ function Game({ room, playerId, onLeave, onPlayAgain }: Props) {
         </div>
 
         {/* Buttons */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             className="btn relative bg-white py-0.5 px-1"
