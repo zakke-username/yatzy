@@ -13,6 +13,7 @@ type Props = {
 function Lobby({ room, playerId, onLeave }: Props) {
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [starting, setStarting] = useState(false);
 
   async function copyLink() {
     try {
@@ -25,9 +26,13 @@ function Lobby({ room, playerId, onLeave }: Props) {
   }
 
   async function startGame() {
+    setStarting(true);
     // New status arrives in room:state, and Room shows the game
     const res = await socket.emitWithAck("game:start").catch(() => undefined);
-    if (res && !res.ok) setError(ERROR_MESSAGES[res.error]);
+    if (res && !res.ok) {
+      setError(ERROR_MESSAGES[res.error]);
+      setStarting(false);
+    }
   }
 
   return (
@@ -41,15 +46,20 @@ function Lobby({ room, playerId, onLeave }: Props) {
           className="btn bg-yellow-50 p-2 text-sm font-medium text-black"
           onClick={copyLink}
         >
-          {copied ? "Copied!" : "Copy link"}
+          {copied ? "⧉ Copied!" : "⧉ Copy link"}
         </button>
       </div>
       <PlayerList room={room} playerId={playerId} />
 
       <div className="flex flex-col gap-4">
         {room.hostId === playerId ? (
-          <button type="button" className="btn" onClick={startGame}>
-            Start game
+          <button
+            type="button"
+            disabled={starting}
+            className="btn"
+            onClick={startGame}
+          >
+            {starting ? "Starting..." : "Start game"}
           </button>
         ) : (
           <p className="my-2 text-center text-xl">

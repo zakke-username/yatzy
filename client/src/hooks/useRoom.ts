@@ -1,8 +1,19 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
+import { useBlocker, useNavigate } from "react-router";
 import { joinRoom } from "../lib/api.ts";
 import { socket } from "../lib/socket.ts";
 import type { JoinResponse, PublicRoomState } from "../../../shared/types.ts";
+
+export const LEAVE_WARNING =
+  "Are you sure you want to leave? You cannot rejoin this game.";
+
+// Tells the server and forgets the session
+async function leaveRoom(roomId: string) {
+  // Waits for the server to handle it, since disconnecting straight away can drop it
+  if (socket.connected)
+    await socket.emitWithAck("room:leave").catch(() => undefined);
+  sessionStorage.removeItem(roomId);
+}
 
 // Player's session in a room (in sessionStorage)
 // and socket connection
@@ -58,6 +69,20 @@ export function useRoom(roomId: string) {
     };
   }, [roomId, session, navigate]);
 
+  // Back button during a game asks first
+  const blocker = useBlocker(
+    ({ currentLocation, nextLocation, historyAction }) =>
+      room?.status === "game" &&
+      historyAction === "POP" &&
+      currentLocation.pathname !== nextLocation.pathname,
+  );
+
+  useEffect(() => {
+    if (blocker.state !== "blocked") return;
+    if (confirm(LEAVE_WARNING)) leaveRoom(roomId).then(() => blocker.proceed());
+    else blocker.reset();
+  }, [blocker, roomId]);
+
   async function join(name: string) {
     const joined = await joinRoom(roomId, name);
     sessionStorage.setItem(roomId, JSON.stringify(joined));
@@ -65,10 +90,7 @@ export function useRoom(roomId: string) {
   }
 
   async function leave() {
-    // Waits for the server to handle it, since disconnecting straight away can drop it
-    if (socket.connected)
-      await socket.emitWithAck("room:leave").catch(() => undefined);
-    sessionStorage.removeItem(roomId);
+    await leaveRoom(roomId);
     navigate("/", { replace: true });
   }
 

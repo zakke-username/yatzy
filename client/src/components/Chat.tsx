@@ -2,9 +2,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { socket } from "../lib/socket.ts";
 import { MAX_MESSAGE_LENGTH, type ChatMessage } from "../../../shared/types.ts";
 
-// Safari doesn't support closedby yet, so escape is handled by hand
-const CLOSEDBY_SUPPORTED = "closedBy" in HTMLDialogElement.prototype;
-
 type Props = {
   playerId: string; // you
   open: boolean;
@@ -71,9 +68,11 @@ function Chat({ playerId, open, onClose, onMessage }: Props) {
     return () => observer.disconnect();
   }, []);
 
-  // Close on esc where closedby isn't supported
+  // Close on esc, wherever the focus is.
+  // No closedby="closerequest": it would also take the back button,
+  // closing the chat without leaving its history entry
   useEffect(() => {
-    if (!open || CLOSEDBY_SUPPORTED) return;
+    if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
@@ -98,9 +97,7 @@ function Chat({ playerId, open, onClose, onMessage }: Props) {
     <dialog
       ref={dialogRef}
       aria-label="Chat"
-      closedby="closerequest"
-      onClose={onClose}
-      className="card fixed top-16 right-4 left-auto z-50 h-[calc(100dvh-5rem)] w-[calc(100%-2rem)] flex-col gap-4 p-4 open:flex md:h-[min(32rem,100dvh-5rem)] md:w-sm rounded-xl drop-shadow-[0_0_1rem_rgba(0,0,0,0.1)]"
+      className="card fixed top-16 right-4 left-auto z-50 h-[calc(100dvh-5rem)] w-[calc(100%-2rem)] flex-col gap-4 p-4 open:flex md:h-[min(28rem,100dvh-5rem)] md:w-sm rounded-xl drop-shadow-[0_0_1rem_rgba(0,0,0,0.1)]"
     >
       <header className="flex items-center justify-between">
         <h3 className="font-bold">Chat</h3>

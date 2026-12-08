@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
 import notificationSoundUrl from "../assets/notification.mp3";
 import Chat from "../components/Chat.tsx";
 import Dice from "../components/Dice.tsx";
 import ResultsDialog from "../components/ResultsDialog.tsx";
 import Scoreboard from "../components/Scoreboard.tsx";
 import TurnTimer from "../components/TurnTimer.tsx";
+import { LEAVE_WARNING } from "../hooks/useRoom.ts";
 import { ERROR_MESSAGES } from "../lib/api.ts";
 import { socket } from "../lib/socket.ts";
 import { loadSound } from "../lib/sound.ts";
@@ -28,9 +30,13 @@ function Game({ room, playerId, onLeave, onPlayAgain }: Props) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [scoring, setScoring] = useState<Category | null>(null); // until the server answers
-  const [chatOpen, setChatOpen] = useState(false);
   const [unreadMessages, setUnreadMessages] = useState(false);
+  const navigate = useNavigate();
 
+  // The open chat has a history entry of its own, so back closes the chat
+  // rather than leaving the page (an in-app browser with no page to go back to closes)
+  const chatOpen =
+    (useLocation().state as { chat?: boolean } | null)?.chat === true;
   const playing = room.status === "game";
   const isMyTurn = playing && room.currentPlayerId === playerId;
   const hasRolled = room.rollsLeft < ROLLS_PER_TURN;
@@ -81,6 +87,16 @@ function Game({ room, playerId, onLeave, onPlayAgain }: Props) {
     setError(response && !response.ok ? ERROR_MESSAGES[response.error] : "");
   }
 
+  // Same URL, with the chat open
+  function openChat() {
+    navigate(".", { state: { chat: true } });
+  }
+
+  // Back to the entry before the chat opened
+  function closeChat() {
+    navigate(-1);
+  }
+
   return (
     <main className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-10 flex h-12 items-center justify-between gap-4 border-b-2 border-black bg-white pl-4 pr-3 shadow-bar">
@@ -95,14 +111,15 @@ function Game({ room, playerId, onLeave, onPlayAgain }: Props) {
         </div>
 
         {/* Buttons */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 md:gap-3">
           <button
             type="button"
             className="btn relative bg-white py-0.5 px-1"
             aria-label="Chat"
             title="Chat"
             onClick={() => {
-              setChatOpen((chatOpen) => !chatOpen);
+              if (chatOpen) closeChat();
+              else openChat();
               setUnreadMessages(false);
             }}
           >
@@ -129,12 +146,7 @@ function Game({ room, playerId, onLeave, onPlayAgain }: Props) {
             aria-label="Exit"
             title="Exit"
             onClick={() => {
-              if (
-                confirm(
-                  "Are you sure you want to leave? You cannot rejoin this game.",
-                )
-              )
-                onLeave();
+              if (confirm(LEAVE_WARNING)) onLeave();
             }}
           >
             ❌
@@ -176,7 +188,7 @@ function Game({ room, playerId, onLeave, onPlayAgain }: Props) {
       <Chat
         playerId={playerId}
         open={chatOpen}
-        onClose={() => setChatOpen(false)}
+        onClose={closeChat}
         onMessage={() => {
           if (!chatOpen) setUnreadMessages(true);
         }}

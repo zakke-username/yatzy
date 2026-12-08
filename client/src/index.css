@@ -83,6 +83,6 @@
   }
 
   .card {
-    @apply bg-white p-6 rounded-xl border-2 border-black shadow-bar;
+    @apply bg-white p-6 rounded-xl border-2 border-black shadow-hard;
   }
 }
