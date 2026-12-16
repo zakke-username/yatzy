@@ -49,7 +49,7 @@ function NameDialog({ onSubmit, onCancel }: Props) {
           Join game
         </h2>
         <input
-          className="p-4"
+          className="px-5 py-4"
           placeholder="Enter your name"
           aria-label="Your name"
           autoComplete="nickname"
@@ -63,7 +63,7 @@ function NameDialog({ onSubmit, onCancel }: Props) {
             {error}
           </p>
         )}
-        <div className="flex gap-6">
+        <div className="flex gap-4">
           <button type="submit" className="btn flex-1" disabled={busy}>
             Join
           </button>

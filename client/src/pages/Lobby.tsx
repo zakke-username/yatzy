@@ -43,7 +43,7 @@ function Lobby({ room, playerId, onLeave }: Props) {
         </h1>
         <button
           type="button"
-          className="btn bg-yellow-50 p-2 text-sm font-medium text-black"
+          className="btn bg-yellow-50 py-2 text-sm font-medium text-black"
           onClick={copyLink}
         >
           {copied ? "⧉ Copied!" : "⧉ Copy link"}

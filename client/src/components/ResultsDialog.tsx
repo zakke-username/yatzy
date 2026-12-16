@@ -43,7 +43,7 @@ function ResultsDialog({ players, playerId, onPlayAgain, onReturn }: Props) {
             return (
               <tr
                 key={player.id}
-                className="*:border-b *:border-gray-300 *:p-4"
+                className="*:border-gray-300 *:p-4 not-last:*:border-b"
               >
                 <td>{place}.</td>
                 {/* The names take the space that's left. Your own is bold */}

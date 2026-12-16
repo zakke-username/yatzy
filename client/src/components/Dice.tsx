@@ -48,12 +48,12 @@ function Dice({ room, isMyTurn, busy, onRoll }: Props) {
   }
 
   return (
-    <div className="card sticky bottom-4 flex flex-col items-center gap-4 p-3 md:flex-row md:gap-6 [@media(height<56rem)]:drop-shadow-[0_0_1rem_rgba(0,0,0,0.15)]">
+    <div className="card sticky bottom-4 flex flex-col items-center gap-3 p-3 md:flex-row md:gap-4 [@media(height<56rem)]:drop-shadow-[0_0_1rem_rgba(0,0,0,0.15)]">
       {/* A roll always changes rollsLeft, so the new key rebuilds the dice and replays their landing spin */}
       <div key={room.rollsLeft} className="flex gap-3">
         {room.dice.map((value, index) => (
           <button
-            className="relative w-13 transition-[scale] duration-100 ease-out select-none enabled:hover:scale-110 enabled:hover:cursor-pointer data-[spinning=true]:animate-dice-spin"
+            className="relative w-13 transition-[scale] duration-50 ease-out select-none enabled:hover:scale-110 enabled:hover:cursor-pointer data-[spinning=true]:animate-dice-spin"
             data-spinning={rolling && !held[index]} // Constant "loading" spin
             key={index}
             type="button"
@@ -83,7 +83,7 @@ function Dice({ room, isMyTurn, busy, onRoll }: Props) {
       {isMyTurn && (
         <button
           type="button"
-          className={`btn w-77 md:w-28 ${hasRolled ? "" : "animate-pulse-outline outline-6 outline-yellow-400"}`}
+          className={`btn w-77 md:w-30 ${hasRolled ? "" : "animate-pulse-outline outline-6 outline-yellow-400"}`}
           disabled={
             busy || room.rollsLeft === 0 || held.every((isHeld) => isHeld)
           }

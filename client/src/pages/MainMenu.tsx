@@ -45,9 +45,9 @@ function MainMenu() {
         {creating ? "Loading..." : "New game"}
       </button>
       <hr />
-      <form className="flex gap-6" onSubmit={join}>
+      <form className="flex gap-4" onSubmit={join}>
         <input
-          className="flex-1 p-3 not-placeholder-shown:uppercase"
+          className="flex-1 px-4 not-placeholder-shown:uppercase"
           placeholder="Enter lobby code"
           aria-label="Lobby code"
           autoComplete="off"

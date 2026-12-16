@@ -12,7 +12,7 @@ function PlayerList({ room, playerId }: Props) {
         const isYou = player.id === playerId;
         return (
           <li
-            className={`flex items-center rounded-lg border-2 p-4 ${isYou ? "border-black" : "border-gray-300"}`}
+            className={`flex items-center rounded-lg border-2 px-4 py-3 ${isYou ? "border-black" : "border-gray-300"}`}
             key={player.id}
           >
             <span
@@ -21,8 +21,8 @@ function PlayerList({ room, playerId }: Props) {
               {player.name}
             </span>
             {player.id === room.hostId && (
-              <span className="rounded-full bg-primary px-2 py-1 text-xs font-semibold text-white">
-                HOST
+              <span className="rounded-full bg-primary px-2 py-1 text-sm font-semibold text-white">
+                Host
               </span>
             )}
             {!player.connected && (

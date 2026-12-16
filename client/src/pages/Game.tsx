@@ -111,10 +111,10 @@ function Game({ room, playerId, onLeave, onPlayAgain }: Props) {
         </div>
 
         {/* Buttons */}
-        <div className="flex items-center gap-2 md:gap-3">
+        <div className="flex items-center gap-2 text-sm">
           <button
             type="button"
-            className="btn relative bg-white py-0.5 px-1"
+            className="btn relative bg-white px-1.5 py-1"
             aria-label="Chat"
             title="Chat"
             onClick={() => {
@@ -131,7 +131,7 @@ function Game({ room, playerId, onLeave, onPlayAgain }: Props) {
             )}
           </button>
           <a
-            className="btn bg-white py-0.5 px-1"
+            className="btn bg-white px-1.5 py-1"
             href="https://en.wikipedia.org/wiki/Yatzy#Gameplay"
             target="_blank"
             rel="noreferrer"
@@ -142,7 +142,7 @@ function Game({ room, playerId, onLeave, onPlayAgain }: Props) {
           </a>
           <button
             type="button"
-            className="btn bg-white py-0.5 px-1"
+            className="btn bg-white px-1.5 py-1"
             aria-label="Exit"
             title="Exit"
             onClick={() => {

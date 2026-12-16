@@ -103,7 +103,7 @@ function Chat({ playerId, open, onClose, onMessage }: Props) {
         <h3 className="font-bold">Chat</h3>
         <button
           type="button"
-          className="btn bg-white p-1 text-sm"
+          className="btn bg-white px-1.5 py-1 text-sm"
           aria-label="Close chat"
           title="Close chat"
           onClick={onClose}
@@ -133,7 +133,7 @@ function Chat({ playerId, open, onClose, onMessage }: Props) {
       </ul>
       <form className="flex items-center gap-2" onSubmit={handleSubmit}>
         <input
-          className="flex-1 p-2"
+          className="flex-1 px-3 py-2"
           aria-label="Message"
           placeholder="Message"
           ref={inputRef}
@@ -143,7 +143,7 @@ function Chat({ playerId, open, onClose, onMessage }: Props) {
         />
         <button
           type="submit"
-          className="btn p-2"
+          className="btn px-3 py-2"
           // Stops enter from submitting, only one message at a time
           disabled={sending || !text.trim()}
         >
