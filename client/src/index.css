@@ -73,7 +73,7 @@
 
   hr {
     width: 100%;
-    border: 1px solid darkgray;
+    border: 1px solid #99a1af;
   }
 }
 
@@ -83,6 +83,6 @@
   }
 
   .card {
-    @apply bg-white p-6 rounded-xl border-2 border-black shadow-hard;
+    @apply bg-white p-6 rounded-lg border-2 border-black shadow-hard;
   }
 }

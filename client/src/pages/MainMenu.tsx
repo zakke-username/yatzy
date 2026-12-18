@@ -36,30 +36,32 @@ function MainMenu() {
         </p>
       )}
 
-      <button
-        type="button"
-        className="btn"
-        disabled={creating}
-        onClick={create}
-      >
-        {creating ? "Loading..." : "New game"}
-      </button>
-      <hr />
-      <form className="flex gap-4" onSubmit={join}>
-        <input
-          className="flex-1 px-4 not-placeholder-shown:uppercase"
-          placeholder="Enter lobby code"
-          aria-label="Lobby code"
-          autoComplete="off"
-          spellCheck={false}
-          required
-          value={code}
-          onChange={(event) => setCode(event.target.value)}
-        />
-        <button type="submit" className="btn">
-          Join
+      <div className="flex flex-col gap-8">
+        <button
+          type="button"
+          className="btn"
+          disabled={creating}
+          onClick={create}
+        >
+          {creating ? "Loading..." : "New game"}
         </button>
-      </form>
+        {/* <hr /> */}
+        <form className="flex gap-3" onSubmit={join}>
+          <input
+            className="flex-1 px-4 not-placeholder-shown:uppercase"
+            placeholder="Enter lobby code"
+            aria-label="Lobby code"
+            autoComplete="off"
+            spellCheck={false}
+            required
+            value={code}
+            onChange={(event) => setCode(event.target.value)}
+          />
+          <button type="submit" className="btn">
+            Join
+          </button>
+        </form>
+      </div>
 
       {error && (
         <p className="fixed top-4 left-4 rounded-lg bg-danger/70 p-4 text-white">

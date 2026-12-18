@@ -43,7 +43,7 @@ function Lobby({ room, playerId, onLeave }: Props) {
         </h1>
         <button
           type="button"
-          className="btn bg-yellow-50 py-2 text-sm font-medium text-black"
+          className="btn bg-yellow-50 px-3 py-2 text-sm font-medium text-black"
           onClick={copyLink}
         >
           {copied ? "⧉ Copied!" : "⧉ Copy link"}
@@ -51,25 +51,28 @@ function Lobby({ room, playerId, onLeave }: Props) {
       </div>
       <PlayerList room={room} playerId={playerId} />
 
-      <div className="flex flex-col gap-4">
-        {room.hostId === playerId ? (
+      {/* {room.hostId !== playerId && (
+        <p className="my-2 text-center text-xl">Waiting for host to start...</p>
+      )} */}
+
+      <div className="flex gap-4">
+        <button
+          type="button"
+          className="btn bg-danger flex-1"
+          onClick={onLeave}
+        >
+          Exit lobby
+        </button>
+        {room.hostId === playerId && (
           <button
             type="button"
             disabled={starting}
-            className="btn"
+            className="btn flex-1"
             onClick={startGame}
           >
             {starting ? "Starting..." : "Start game"}
           </button>
-        ) : (
-          <p className="my-2 text-center text-xl">
-            Waiting for host to start...
-          </p>
         )}
-
-        <button type="button" className="btn bg-danger" onClick={onLeave}>
-          Exit lobby
-        </button>
       </div>
       {error && (
         <p className="fixed top-4 left-4 rounded-lg bg-danger/70 p-4 text-white">

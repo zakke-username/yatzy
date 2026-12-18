@@ -43,7 +43,7 @@ function ResultsDialog({ players, playerId, onPlayAgain, onReturn }: Props) {
             return (
               <tr
                 key={player.id}
-                className="*:border-gray-300 *:p-4 not-last:*:border-b"
+                className="*:border-gray-300 *:p-4 not-last:*:border-b-2"
               >
                 <td>{place}.</td>
                 {/* The names take the space that's left. Your own is bold */}
@@ -62,12 +62,16 @@ function ResultsDialog({ players, playerId, onPlayAgain, onReturn }: Props) {
           })}
         </tbody>
       </table>
-      <div className="flex w-full flex-col gap-4">
-        <button type="button" className="btn" onClick={onPlayAgain}>
-          Play again
+      <div className="flex w-full gap-4">
+        <button
+          type="button"
+          className="btn bg-danger flex-1"
+          onClick={onReturn}
+        >
+          Main menu
         </button>
-        <button type="button" className="btn bg-danger" onClick={onReturn}>
-          Exit to main menu
+        <button type="button" className="btn flex-1" onClick={onPlayAgain}>
+          Play again
         </button>
       </div>
     </dialog>

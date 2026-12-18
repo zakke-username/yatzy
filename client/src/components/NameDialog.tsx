@@ -64,15 +64,15 @@ function NameDialog({ onSubmit, onCancel }: Props) {
           </p>
         )}
         <div className="flex gap-4">
-          <button type="submit" className="btn flex-1" disabled={busy}>
-            Join
-          </button>
           <button
             type="button"
             className="btn flex-1 bg-danger"
             onClick={onCancel}
           >
             Cancel
+          </button>
+          <button type="submit" className="btn flex-1" disabled={busy}>
+            Join
           </button>
         </div>
       </form>
