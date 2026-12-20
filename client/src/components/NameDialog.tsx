@@ -43,7 +43,7 @@ function NameDialog({ onSubmit, onCancel }: Props) {
     >
       <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
         <h2
-          className="m-3 text-center text-2xl font-bold text-nowrap"
+          className="my-2 text-center text-2xl font-bold text-nowrap"
           id="dialog-title"
         >
           Join game

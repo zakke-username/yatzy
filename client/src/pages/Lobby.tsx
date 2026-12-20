@@ -37,13 +37,13 @@ function Lobby({ room, playerId, onLeave }: Props) {
 
   return (
     <main className="card mx-auto my-4 flex w-[min(24rem,100%-2rem)] flex-col gap-12">
-      <div className="flex flex-col items-center gap-2">
-        <h1 className="my-2 text-center text-3xl">
+      <div className="flex flex-wrap mt-3 items-center justify-center gap-3">
+        <h1 className="text-center text-2xl">
           <b>Lobby</b>: {room.id}
         </h1>
         <button
           type="button"
-          className="btn bg-yellow-50 px-3 py-2 text-sm font-medium text-black"
+          className="btn bg-yellow-50 px-2 py-1.5 text-xs font-medium text-black"
           onClick={copyLink}
         >
           {copied ? "⧉ Copied!" : "⧉ Copy link"}

@@ -35,7 +35,7 @@ export type GameServer = Server<
 // Timeout to close empty room
 const CLOSE_GRACE_MS = 10 * 60_000;
 // Timeout to kick a disconnected player
-const LEAVE_GRACE_MS = 30_000;
+const LEAVE_GRACE_MS = 60_000;
 // Interval between sweeps of checking the db if timers are due
 const SWEEP_MS = 1000;
 

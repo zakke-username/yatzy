@@ -15,7 +15,7 @@ import { calculateScores, totals } from "./scores.ts";
 export const MAX_PLAYERS = 8;
 const TURN_MS = 60_000;
 const ROOM_ID_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const ROOM_ID_LENGTH = 6;
+const ROOM_ID_LENGTH = 4;
 
 export type Player = {
   id: string;

@@ -34,7 +34,7 @@
 
   @keyframes pulse-text {
     50% {
-      transform: scale(1.05);
+      transform: scale(0.95);
     }
   }
 }
@@ -50,6 +50,11 @@
 }
 
 @layer base {
+  :root,
+  body {
+    overscroll-behavior: none;
+  }
+
   :root {
     background: var(--color-white) url("./assets/paper-background.webp");
     background-attachment: fixed;

@@ -44,7 +44,7 @@ function Game({ room, playerId, onLeave, onPlayAgain }: Props) {
   const errorMessage =
     error ||
     (playing && !currentPlayer?.connected
-      ? `${currentPlayer?.name} has disconnected: kicking in 30 seconds...`
+      ? `${currentPlayer?.name} has disconnected: kicking within 60 seconds...`
       : "");
 
   // The category you're scoring shows as scored right away, rather than once the server answers
