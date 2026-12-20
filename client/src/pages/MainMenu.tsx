@@ -26,7 +26,7 @@ function MainMenu() {
 
   return (
     <main className="card m-auto flex max-w-[min(24rem,100%-2rem)] flex-col gap-6">
-      <h1 className="my-6 text-center text-4xl sm:text-5xl font-bold text-nowrap">
+      <h1 className="my-6 text-center text-5xl font-bold text-nowrap">
         🎲 Yatzy 🎲
       </h1>
 
