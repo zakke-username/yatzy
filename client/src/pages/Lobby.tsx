@@ -37,7 +37,7 @@ function Lobby({ room, playerId, onLeave }: Props) {
 
   return (
     <main className="card mx-auto my-4 flex w-[min(24rem,100%-2rem)] flex-col gap-12">
-      <div className="flex flex-wrap mt-3 items-center justify-center gap-3">
+      <div className="flex flex-wrap mx-1 mt-2 items-center justify-between gap-3">
         <h1 className="text-center text-2xl">
           <b>Lobby</b>: {room.id}
         </h1>

@@ -21,8 +21,8 @@ function PlayerList({ room, playerId }: Props) {
               {player.name}
             </span>
             {player.id === room.hostId && (
-              <span className="rounded-full bg-primary px-2 py-1 text-sm font-semibold text-white">
-                Host
+              <span className="rounded-full bg-primary px-2 py-1 text-xs font-medium text-white">
+                HOST
               </span>
             )}
             {!player.connected && (
