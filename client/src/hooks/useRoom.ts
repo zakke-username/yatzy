@@ -1,45 +1,54 @@
 import { useEffect, useState } from "react";
 import { useBlocker, useNavigate } from "react-router";
-import { joinRoom } from "../lib/api.ts";
+import { ERROR_MESSAGES, joinRoom } from "../lib/api.ts";
+import { clearSession, loadSession, saveSession } from "../lib/session.ts";
 import { socket } from "../lib/socket.ts";
 import type { JoinResponse, PublicRoomState } from "../../../shared/types.ts";
 
 export const LEAVE_WARNING =
   "Are you sure you want to leave? You cannot rejoin this game.";
 
-// Tells the server and forgets the session
+// Tells the server and forgets the session.
+// The exit buttons (lobby, game, results) and the back button during a game end here.
 async function leaveRoom(roomId: string) {
   // Waits for the server to handle it, since disconnecting straight away can drop it
   if (socket.connected)
     await socket.emitWithAck("room:leave").catch(() => undefined);
-  sessionStorage.removeItem(roomId);
+  clearSession(roomId);
 }
 
-// Player's session in a room (in sessionStorage)
+// Player's session in a room (in localStorage, see lib/session.ts)
 // and socket connection
 export function useRoom(roomId: string) {
   const navigate = useNavigate();
-  const [session, setSession] = useState<JoinResponse | null>(() => {
-    const stored = sessionStorage.getItem(roomId);
-    return stored ? JSON.parse(stored) : null;
-  });
+  const [session, setSession] = useState<JoinResponse | null>(() =>
+    loadSession(roomId),
+  );
   const [room, setRoom] = useState<PublicRoomState | null>(null);
 
   // Connected while there is a session
   useEffect(() => {
     if (!session) return;
 
+    // Keeps the stored session, since it still works (another tab may be using it)
     const exit = (message: string) => {
-      sessionStorage.removeItem(roomId);
       navigate("/", { replace: true, state: { message } });
     };
 
-    // Server refused the token: player was removed or the room closed
-    const onConnectError = () => {
-      if (!socket.active) exit("This lobby no longer exists");
+    const onConnectError = (err: Error) => {
+      // Active: the connection dropped, and the socket retries by itself
+      if (socket.active) return;
+      if (err.message !== "UNAUTHORIZED")
+        return exit(ERROR_MESSAGES.SERVER_ERROR);
+
+      // Server refused the token: player was removed or the room closed.
+      // Forget it, and Room checks again whether the room can be joined.
+      clearSession(roomId);
+      setSession(null);
+      setRoom(null);
     };
 
-    // Server kicked this connection: a newer tab took the seat
+    // Server ended this connection, usually because another tab took the seat
     const onDisconnect = (reason: string) => {
       if (reason === "io server disconnect") exit("Disconnected by server");
     };
@@ -48,9 +57,9 @@ export function useRoom(roomId: string) {
       setRoom(state);
 
       // When game is over, keep room and session state,
-      // but remove token from storage and disconnect socket
+      // but remove token from storage (the server deletes it too) and disconnect socket
       if (state.status === "finished") {
-        sessionStorage.removeItem(roomId);
+        clearSession(roomId);
         socket.disconnect();
       }
     };
@@ -85,7 +94,7 @@ export function useRoom(roomId: string) {
 
   async function join(name: string) {
     const joined = await joinRoom(roomId, name);
-    sessionStorage.setItem(roomId, JSON.stringify(joined));
+    saveSession(roomId, joined);
     setSession(joined);
   }
 
